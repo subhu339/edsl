@@ -475,6 +475,7 @@ class RenderService:
             processor = QuestionOptionProcessor(
                 prompt_constructor.scenario,
                 {**prompt_constructor.prior_answers_dict(), CONTEXT_KEY: fragments},
+                agent=prompt_constructor.agent,
             )
             options = processor.get_question_options(prompt_constructor.question.data)
             renderer = TemplateRenderer()
