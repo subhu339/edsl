@@ -18,9 +18,9 @@ class QuestionOptionProcessor(QuestionAttributeProcessor):
     These can be provided directly, as a template string, or fetched from prior answers or the scenario.
     """
 
-    def __init__(self, scenario: "Scenario", prior_answers_dict: dict):
+    def __init__(self, scenario: "Scenario", prior_answers_dict: dict, agent=None):
         # Call parent class constructor
-        super().__init__(scenario, prior_answers_dict)
+        super().__init__(scenario, prior_answers_dict, agent=agent)
 
     @staticmethod
     def _get_default_options() -> list:

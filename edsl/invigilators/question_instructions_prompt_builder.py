@@ -215,7 +215,7 @@ class QuestionInstructionPromptBuilder:
 
     @staticmethod
     def _process_question_options(
-        question_data: Dict, scenario: "Scenario", prior_answers_dict: Dict
+        question_data: Dict, scenario: "Scenario", prior_answers_dict: Dict, agent=None
     ) -> Dict:
         """Processes and replaces question options in the question data if they exist.
 
@@ -247,7 +247,7 @@ class QuestionInstructionPromptBuilder:
             from .question_option_processor import QuestionOptionProcessor
 
             question_options = QuestionOptionProcessor(
-                scenario, prior_answers_dict
+                scenario, prior_answers_dict, agent=agent
             ).get_question_options(question_data=question_data)
             question_data["question_options"] = question_options
         if isinstance(question_data.get("prices"), str):
@@ -308,7 +308,7 @@ class QuestionInstructionPromptBuilder:
 
         prompt_data["data"] = (
             QuestionInstructionPromptBuilder._process_question_options(
-                prompt_data["data"], scenario, prior_answers_dict
+                prompt_data["data"], scenario, prior_answers_dict, agent=self.agent
             )
         )
 
